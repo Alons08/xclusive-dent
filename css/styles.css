@@ -2140,6 +2140,16 @@ button {
   gap: 1.75rem;
 }
 
+.reviews-grid--2col {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (max-width: 768px) {
+  .reviews-grid--2col {
+    grid-template-columns: 1fr;
+  }
+}
+
 .review-card {
   background: var(--bg-card);
   padding: 2rem;
@@ -2205,6 +2215,7 @@ button {
   justify-content: center;
   font-weight: 700;
   font-size: 1rem;
+  flex-shrink: 0;
 }
 
 .review-card__author-info h4 {
@@ -4873,4 +4884,4 @@ button {
     grid-template-columns: 1fr;
     gap: 0.85rem;
   }
-}
+}
