@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=1.9">
+  <link rel="stylesheet" href="css/styles.css?v=2.1">
 </head>
 <body>
 
@@ -108,13 +108,36 @@
             </div>
           </div>
 
-          <!-- Media Grid: Foto Real + Iframe Maps -->
+          <!-- Media Grid: Video Real (Vertical) + Iframe Maps -->
           <div class="sede-showcase__media-grid">
-            <!-- Foto Real -->
-            <div class="sede-showcase__photo-wrap">
-              <img src="assets/images/sedes/sede_bolivar_real.png" alt="Instalaciones y Fachada Sede Bolívar Xclusive Dent" class="sede-showcase__photo" loading="lazy">
+            <!-- Video Real Vertical -->
+            <div class="sede-showcase__photo-wrap sede-showcase__media-wrap">
+              <video 
+                id="videoSedeBolivar" 
+                class="sede-showcase__video"
+                autoplay 
+                muted 
+                loop 
+                playsinline 
+                preload="auto"
+                poster="assets/images/sedes/sede_bolivar_real.png">
+                <source src="assets/images/sedes/sede_bolivar_real.mp4" type="video/mp4">
+                Tu navegador no soporta reproducción de video.
+              </video>
+              
+              <!-- Video Badge -->
               <div class="sede-showcase__photo-badge">
-                <i class="ri-camera-lens-fill"></i> Instalaciones Físicas Reales
+                <span class="pulse-dot"></span> <i class="ri-video-fill"></i> Video Real de la Sede
+              </div>
+
+              <!-- Interactive Video Controls Overlay -->
+              <div class="sede-video-controls">
+                <button type="button" class="sede-video-btn sede-video-btn--play" aria-label="Pausar o reproducir video" title="Pausar / Reproducir">
+                  <i class="ri-pause-fill"></i>
+                </button>
+                <button type="button" class="sede-video-btn sede-video-btn--sound" aria-label="Activar o silenciar sonido" title="Sonido">
+                  <i class="ri-volume-mute-fill"></i>
+                </button>
               </div>
             </div>
 
@@ -178,10 +201,10 @@
             </div>
           </div>
 
-          <!-- Media Grid: Foto Real + Iframe Maps -->
+          <!-- Media Grid: Foto Real (Vertical) + Iframe Maps -->
           <div class="sede-showcase__media-grid">
-            <!-- Foto Real -->
-            <div class="sede-showcase__photo-wrap">
+            <!-- Foto Real Vertical -->
+            <div class="sede-showcase__photo-wrap sede-showcase__media-wrap">
               <img src="assets/images/sedes/sede_amarilis_real.png" alt="Instalaciones y Fachada Sede Amarilis Xclusive Dent" class="sede-showcase__photo" loading="lazy">
               <div class="sede-showcase__photo-badge">
                 <i class="ri-camera-lens-fill"></i> Instalaciones Físicas Reales
@@ -435,5 +458,59 @@
   </div>
 
   <script src="js/main.js"></script>
+  <script>
+    // Video Controls & Autoplay Management
+    document.addEventListener('DOMContentLoaded', function () {
+      const video = document.getElementById('videoSedeBolivar');
+      if (video) {
+        const playBtn = document.querySelector('.sede-video-btn--play');
+        const soundBtn = document.querySelector('.sede-video-btn--sound');
+
+        // Ensure muted autoplay
+        video.muted = true;
+        const playPromise = video.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(function () {
+            if (playBtn) playBtn.innerHTML = '<i class="ri-play-fill"></i>';
+          });
+        }
+
+        if (playBtn) {
+          playBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (video.paused) {
+              video.play();
+              playBtn.innerHTML = '<i class="ri-pause-fill"></i>';
+            } else {
+              video.pause();
+              playBtn.innerHTML = '<i class="ri-play-fill"></i>';
+            }
+          });
+        }
+
+        if (soundBtn) {
+          soundBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            video.muted = !video.muted;
+            if (video.muted) {
+              soundBtn.innerHTML = '<i class="ri-volume-mute-fill"></i>';
+            } else {
+              soundBtn.innerHTML = '<i class="ri-volume-up-fill"></i>';
+            }
+          });
+        }
+
+        video.addEventListener('click', function () {
+          if (video.paused) {
+            video.play();
+            if (playBtn) playBtn.innerHTML = '<i class="ri-pause-fill"></i>';
+          } else {
+            video.pause();
+            if (playBtn) playBtn.innerHTML = '<i class="ri-play-fill"></i>';
+          }
+        });
+      }
+    });
+  </script>
 </body>
 </html>
