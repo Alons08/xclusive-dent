@@ -393,7 +393,7 @@ button {
     radial-gradient(circle at 18% 28%, rgba(0, 212, 250, 0.16) 0%, transparent 45%),
     radial-gradient(circle at 82% 45%, rgba(0, 212, 250, 0.18) 0%, rgba(16, 185, 129, 0.08) 35%, transparent 60%),
     linear-gradient(135deg, rgba(5, 14, 25, 0.95) 0%, rgba(7, 21, 36, 0.91) 50%, rgba(8, 25, 42, 0.96) 100%),
-    url('../assets/images/sede_bolivar.jpg');
+    url('../assets/images/sedes/sede_bolivar.jpg');
   background-size: cover;
   background-position: center 30%;
   background-repeat: no-repeat;
@@ -1230,7 +1230,8 @@ button {
 
 .service-card__top {
   position: relative;
-  height: 200px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
   background-color: var(--primary-navy);
 }
@@ -1239,6 +1240,8 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
+  display: block;
   transition: transform 0.6s ease;
 }
 
@@ -4886,11 +4889,217 @@ button {
   margin-top: auto;
   padding-top: 1rem;
   border-top: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.coi-line-count-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #0284c7;
+  background: rgba(2, 132, 199, 0.1);
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-pill);
+}
+
+/* COI Dedicated Full-Page Line View */
+.coi-line-view {
+  display: none;
+  padding: 1.75rem 0 4rem;
+}
+
+.coi-line-view.active {
+  display: block;
+}
+
+.coi-line-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.coi-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--primary-navy);
+  background: #ffffff;
+  border: 1.5px solid var(--border-light);
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.coi-back-btn:hover {
+  border-color: var(--accent-cyan);
+  color: #0284c7;
+  transform: translateX(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.coi-line-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.coi-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.coi-catalog-item {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.coi-catalog-item:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(0, 212, 250, 0.45);
+}
+
+.coi-catalog-item__media {
+  position: relative;
+  width: 100%;
+  background: #fdf8f6;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.coi-catalog-item__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.coi-catalog-item:hover .coi-catalog-item__img {
+  transform: scale(1.02);
+}
+
+.coi-catalog-item__zoom-hint {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(7, 21, 36, 0.75);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+.coi-catalog-item__body {
+  padding: 1.15rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: auto;
+  border-top: 1px solid var(--border-light);
+}
+
+.coi-catalog-item__name {
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--primary-navy);
+  margin: 0;
+  text-align: center;
+}
+
+/* Lightbox for full-size product image */
+.coi-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: rgba(7, 21, 36, 0.92);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.coi-lightbox.active {
+  display: flex;
+}
+
+.coi-lightbox__img {
+  max-width: 100%;
+  max-height: 88vh;
+  width: auto;
+  height: auto;
+  border-radius: var(--radius-md);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.coi-lightbox__close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.coi-lightbox__close:hover {
+  background: var(--accent-cyan);
+  color: var(--primary-dark);
 }
 
 @media (max-width: 991px) {
   .coi-trust-grid {
     grid-template-columns: 1fr;
     gap: 0.85rem;
+  }
+
+  .coi-catalog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .coi-line-view {
+    padding: 2rem 0 3.5rem;
+  }
+
+  .coi-catalog-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
   }
 }
