@@ -201,13 +201,36 @@
             </div>
           </div>
 
-          <!-- Media Grid: Foto Real (Vertical) + Iframe Maps -->
+          <!-- Media Grid: Video Real (Vertical) + Iframe Maps -->
           <div class="sede-showcase__media-grid">
-            <!-- Foto Real Vertical -->
+            <!-- Video Real Vertical -->
             <div class="sede-showcase__photo-wrap sede-showcase__media-wrap">
-              <img src="assets/images/sedes/sede_amarilis_real.png" alt="Instalaciones y Fachada Sede Amarilis Xclusive Dent" class="sede-showcase__photo" loading="lazy">
+              <video 
+                id="videoSedeAmarilis" 
+                class="sede-showcase__video"
+                autoplay 
+                muted 
+                loop 
+                playsinline 
+                preload="auto"
+                poster="assets/images/sedes/sede_amarilis_real.png">
+                <source src="assets/images/sedes/sede_amarilis_real.mp4" type="video/mp4">
+                Tu navegador no soporta reproducción de video.
+              </video>
+
+              <!-- Video Badge -->
               <div class="sede-showcase__photo-badge">
-                <i class="ri-camera-lens-fill"></i> Instalaciones Físicas Reales
+                <span class="pulse-dot"></span> <i class="ri-video-fill"></i> Video Real de la Sede
+              </div>
+
+              <!-- Interactive Video Controls Overlay -->
+              <div class="sede-video-controls">
+                <button type="button" class="sede-video-btn sede-video-btn--play" aria-label="Pausar o reproducir video" title="Pausar / Reproducir">
+                  <i class="ri-pause-fill"></i>
+                </button>
+                <button type="button" class="sede-video-btn sede-video-btn--sound" aria-label="Activar o silenciar sonido" title="Sonido">
+                  <i class="ri-volume-mute-fill"></i>
+                </button>
               </div>
             </div>
 
@@ -458,13 +481,18 @@
   </div>
 
   <script src="js/main.js"></script>
-  <script>
-    // Video Controls & Autoplay Management
+    <script>
+    // Video Controls & Autoplay Management (Sede Bolívar & Sede Amarilis)
     document.addEventListener('DOMContentLoaded', function () {
-      const video = document.getElementById('videoSedeBolivar');
-      if (video) {
-        const playBtn = document.querySelector('.sede-video-btn--play');
-        const soundBtn = document.querySelector('.sede-video-btn--sound');
+      const mediaWraps = document.querySelectorAll('.sede-showcase__media-wrap');
+      const allVideos = Array.from(document.querySelectorAll('.sede-showcase__video'));
+
+      mediaWraps.forEach(function (wrap) {
+        const video = wrap.querySelector('.sede-showcase__video');
+        if (!video) return;
+
+        const playBtn = wrap.querySelector('.sede-video-btn--play');
+        const soundBtn = wrap.querySelector('.sede-video-btn--sound');
 
         // Ensure muted autoplay
         video.muted = true;
@@ -475,32 +503,7 @@
           });
         }
 
-        if (playBtn) {
-          playBtn.addEventListener('click', function (e) {
-            e.stopPropagation();
-            if (video.paused) {
-              video.play();
-              playBtn.innerHTML = '<i class="ri-pause-fill"></i>';
-            } else {
-              video.pause();
-              playBtn.innerHTML = '<i class="ri-play-fill"></i>';
-            }
-          });
-        }
-
-        if (soundBtn) {
-          soundBtn.addEventListener('click', function (e) {
-            e.stopPropagation();
-            video.muted = !video.muted;
-            if (video.muted) {
-              soundBtn.innerHTML = '<i class="ri-volume-mute-fill"></i>';
-            } else {
-              soundBtn.innerHTML = '<i class="ri-volume-up-fill"></i>';
-            }
-          });
-        }
-
-        video.addEventListener('click', function () {
+        function togglePlay() {
           if (video.paused) {
             video.play();
             if (playBtn) playBtn.innerHTML = '<i class="ri-pause-fill"></i>';
@@ -508,8 +511,38 @@
             video.pause();
             if (playBtn) playBtn.innerHTML = '<i class="ri-play-fill"></i>';
           }
-        });
-      }
+        }
+
+        if (playBtn) {
+          playBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            togglePlay();
+          });
+        }
+
+        if (soundBtn) {
+          soundBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const willUnmute = video.muted;
+            if (willUnmute) {
+              // Silencia el otro video para que no se crucen los audios
+              allVideos.forEach(function (other) {
+                if (other !== video) {
+                  other.muted = true;
+                  const otherSoundBtn = other.closest('.sede-showcase__media-wrap')?.querySelector('.sede-video-btn--sound');
+                  if (otherSoundBtn) otherSoundBtn.innerHTML = '<i class="ri-volume-mute-fill"></i>';
+                }
+              });
+            }
+            video.muted = !video.muted;
+            soundBtn.innerHTML = video.muted
+              ? '<i class="ri-volume-mute-fill"></i>'
+              : '<i class="ri-volume-up-fill"></i>';
+          });
+        }
+
+        video.addEventListener('click', togglePlay);
+      });
     });
   </script>
 </body>
